@@ -1,0 +1,7 @@
+step,rows
+Raw rows,340249
+Repeated order_id rows removed,3702
+Test rows excluded,900
+Cancelled rows excluded,8661
+Delivered orders kept,316981
+Refund rows after de-duplication,10005
