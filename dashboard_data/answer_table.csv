@@ -1,0 +1,13 @@
+Q,question,answer,query
+1,Delivered orders after cleaning,"316,981",len(delivered_all)
+2,Net GMV by city since launch,"1. Bengaluru Rs 32,123,771.74; 2. Mumbai Rs 29,164,027.49; 3. Gurugram Rs 17,017,372.66; 4. Hyderabad Rs 16,815,852.52",d.groupby('city')['net_gmv'].sum().sort_values(ascending=False)
+3,Night share of orders,"16.89% (29,343 of 173,726)",len(night) / len(d) * 100
+4,Average order value,Night Rs 475.08; Day Rs 575.30,d.groupby('period')['gmv'].mean()
+5,On-time delivery,Night 80.31%; Day 66.58%,(delivered_minutes <= promised_minutes).mean() by period
+6,Contribution margin per order,Night Rs -21.52; Day Rs 97.17,(night.cm_before_store.sum() - stores * nights * 2300) / len(night); day.cm_before_store.mean()
+7,Most negative night contribution by city,Hyderabad (Rs -52.14 per night order),((cm_before_store by city) - city store-nights * 2300) / city night orders
+8,Night repeat rate,85.72%,Night customers with 2 or more orders / Total night customers * 100
+9,Refund rate,Night 2.72%; Day 1.81%,refund.sum() / gmv.sum() by period of the original order
+10,Duplicate order rows removed,"3,702",orders_raw['order_id'].duplicated().sum()
+11,Raw rows stamped in UTC,"102,224",orders_raw['created_at'].str.strip().str.endswith('Z').sum()
+12,Night orders per assigned user,Free delivery 0.7467; control 0.6501; lift +14.85%,night orders / assigned users by group; (free / control - 1) * 100
